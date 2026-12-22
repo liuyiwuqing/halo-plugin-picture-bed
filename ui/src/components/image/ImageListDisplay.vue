@@ -63,12 +63,12 @@ const cardClass = (image: ImageVO) => [
           >
             <template #loading>
               <div class="flex h-full min-h-24 items-center justify-center">
-                <span class="text-xs text-gray-400">加载中...</span>
+                <span class="text-xs text-foreground-subtle">加载中...</span>
               </div>
             </template>
             <template #error>
               <div class="flex h-full min-h-24 items-center justify-center">
-                <span class="text-xs text-red-400">加载异常</span>
+                <span class="text-xs text-danger">加载异常</span>
               </div>
             </template>
           </LazyImage>
@@ -80,15 +80,15 @@ const cardClass = (image: ImageVO) => [
 
         <div
             :class="{ '!flex': isChecked(image) }"
-            class="absolute left-0 top-0 hidden h-1/3 w-full justify-end bg-gradient-to-b from-gray-300 to-transparent ease-in-out group-hover:flex"
+            class="absolute left-0 top-0 hidden h-1/3 w-full justify-end bg-gradient-to-b from-foreground/25 to-transparent ease-in-out group-hover:flex"
         >
           <IconEye
-              class="mr-1 mt-1 hidden h-6 w-6 cursor-pointer text-white transition-all hover:text-primary group-hover:block"
+              class="mr-1 mt-1 hidden h-6 w-6 cursor-pointer text-primary-foreground transition-all hover:text-primary group-hover:block"
               @click.stop="emit('open-detail', image)"
           />
           <IconCheckboxFill
               :class="{ '!text-primary': isChecked(image) }"
-              class="mr-1 mt-1 h-6 w-6 cursor-pointer text-white transition-all hover:text-primary"
+              class="mr-1 mt-1 h-6 w-6 cursor-pointer text-primary-foreground transition-all hover:text-primary"
           />
         </div>
       </div>
@@ -133,19 +133,18 @@ const cardClass = (image: ImageVO) => [
 }
 
 /*
- * 瀑布流文件名压在图片上，必须自带深色衬底，否则白底图上的白字看不见。
- * 这里不用 Tailwind 的 bg-gradient-to-t/from-gray-900/75：插件没有自己的
- * Tailwind 构建，只能用 Halo Console 已生成的工具类，而 from-gray-900/75
- * 在 Halo 源码中从未出现，缺少色标会让整条 linear-gradient 失效。
+ * 瀑布流文件名压在图片上，必须自带衬底，否则白底图上的白字看不见。
+ * 衬底取 --ui-color-foreground 的反向对比：浅色外观是深衬底配浅字，深色外观是浅衬底配深字，
+ * 两种外观下都能保持可读，且无需硬编码色值。
  */
 .picture-bed-image-list__caption--masonry {
   background-image: linear-gradient(
     to top,
-    rgb(17 24 39 / 85%) 0%,
-    rgb(17 24 39 / 55%) 45%,
+    color-mix(in oklab, var(--ui-color-foreground) 85%, transparent) 0%,
+    color-mix(in oklab, var(--ui-color-foreground) 55%, transparent) 45%,
     transparent 100%
   );
-  text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+  text-shadow: 0 1px 2px color-mix(in oklab, var(--ui-color-foreground) 60%, transparent);
 }
 
 @media (min-width: 640px) {

@@ -260,9 +260,9 @@ onMounted(() => {
       v-for="(album, index) in albumList"
       :key="index"
       :class="{
-        '!bg-gray-100 shadow-sm': album.id === selectedAlbum?.id,
+        '!bg-surface-muted shadow-sm': album.id === selectedAlbum?.id,
       }"
-      class="inline-flex h-full w-full items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50 hover:shadow-sm"
+      class="inline-flex h-full w-full items-center gap-2 rounded-md border border-border bg-surface px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface-subtle hover:shadow-sm"
       @click="handleSelectAlbum(album)"
     >
       <div class="flex flex-1 items-center truncate">
@@ -287,7 +287,7 @@ onMounted(() => {
       </template>
       {{ isAllSelected ? '取消全选' : '全选' }}
     </VButton>
-    <VButton type="danger" v-if="selectedImages.size > 0" @click="deleteSelected">
+    <VButton color="danger" v-if="selectedImages.size > 0" @click="deleteSelected">
       <template #icon>
         <IconDeleteBin class="h-full w-full" />
       </template>
@@ -309,7 +309,7 @@ onMounted(() => {
       </template>
       上传
     </VButton>
-    <VButton type="danger" v-if="selectedImages.size > 0" @click="deleteSelected">
+    <VButton color="danger" v-if="selectedImages.size > 0" @click="deleteSelected">
       <template #icon>
         <IconDeleteBin class="h-full w-full" />
       </template>
@@ -365,7 +365,7 @@ onMounted(() => {
   </ImageDetailModal>
 
   <ImageUploadModal
-    :visible="uploadVisible"
+    v-model:visible="uploadVisible"
     :picBedType="picturebedType"
     :picBedId="pictureBedId"
     :albumId="selectedAlbum?.id"

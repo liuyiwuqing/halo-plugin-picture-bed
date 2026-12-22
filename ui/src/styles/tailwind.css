@@ -1,2 +1,8 @@
+/*
+ * Halo 2.28：插件样式由 rsbuild.config.ts 中的 halo-plugin-isolation 统一包进
+ * @layer halo-plugins.PictureBed。
+ * - 不输出 preflight，也不在 :root/html/body/* 上声明全局规则（宿主 base 层负责）。
+ * - 颜色与圆角在 tailwind.config.js 中映射到宿主 --ui-* 设计变量，跟随浅色/深色外观与 UITheme。
+ */
 @tailwind components;
 @tailwind utilities;

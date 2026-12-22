@@ -262,9 +262,9 @@ watch(
         v-for="(album, index) in albumList"
         :key="index"
         :class="{
-        '!bg-gray-200 !text-gray-900': album.id === selectedAlbum?.id,
+        '!bg-surface-fill !text-foreground': album.id === selectedAlbum?.id,
       }"
-        class="flex cursor-pointer items-center rounded bg-gray-100 p-2 text-gray-500 transition-all hover:bg-gray-200 hover:text-gray-900 hover:shadow-sm"
+        class="flex cursor-pointer items-center rounded bg-surface-muted p-2 text-foreground-muted transition-all hover:bg-surface-fill hover:text-foreground hover:shadow-sm"
         @click="handleSelectAlbum(album)"
     >
       <div class="flex flex-1 items-center truncate">
@@ -294,7 +294,7 @@ watch(
       </template>
       {{ isAllSelected ? '取消全选' : '全选' }}
     </VButton>
-    <VButton type="danger" v-if="selectedImages.size > 0" @click="deleteSelected">
+    <VButton color="danger" v-if="selectedImages.size > 0" @click="deleteSelected">
       <template #icon>
         <IconDeleteBin class="h-full w-full"/>
       </template>
@@ -312,7 +312,7 @@ watch(
     <template #actions>
       <VSpace>
         <VButton @click="() => refetch()">刷新</VButton>
-        <VButton type="secondary" @click="uploadVisible = true">
+        <VButton color="neutral" variant="solid" @click="uploadVisible = true">
           <template #icon>
             <IconUpload class="h-full w-full"/>
           </template>
@@ -365,7 +365,7 @@ watch(
   </ImageDetailModal>
 
   <ImageUploadModal
-      :visible="uploadVisible"
+      v-model:visible="uploadVisible"
       :picBedType="picturebedType"
       :picBedId="pictureBedId"
       :albumId="selectedAlbum?.id || ''"

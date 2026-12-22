@@ -50,7 +50,7 @@ const formats = computed(
       <div
           class="flex w-full cursor-pointer items-center justify-between space-x-3 rounded border p-3 hover:border-primary"
       >
-        <div class="flex flex-1 flex-col space-y-2 text-xs text-gray-900">
+        <div class="flex flex-1 flex-col space-y-2 text-xs text-foreground">
           <span class="font-semibold">
             {{ format.label }}
           </span>

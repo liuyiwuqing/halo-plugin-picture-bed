@@ -15,7 +15,7 @@ const iconMap = {
 
 <template>
   <div
-      class="inline-flex items-center rounded-md border border-gray-200 bg-gray-100 p-0.5 shadow-sm"
+      class="inline-flex items-center rounded-md border border-border bg-surface-muted p-0.5 shadow-sm"
       aria-label="图片列表展示模式"
       role="radiogroup"
   >
@@ -27,8 +27,8 @@ const iconMap = {
         :class="[
         'inline-flex h-7 min-w-16 items-center justify-center gap-1.5 rounded px-2.5 text-xs font-medium leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30',
         displayMode === mode.value
-          ? 'bg-white text-primary shadow-sm ring-1 ring-primary/20'
-          : 'text-gray-600 hover:bg-white/80 hover:text-gray-900',
+          ? 'bg-surface text-primary shadow-sm ring-1 ring-primary/20'
+          : 'text-foreground-secondary hover:bg-surface/80 hover:text-foreground',
       ]"
         role="radio"
         type="button"

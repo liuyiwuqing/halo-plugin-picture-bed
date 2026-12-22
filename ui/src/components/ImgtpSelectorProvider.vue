@@ -236,7 +236,7 @@ watch(
       </template>
       {{ isAllSelected ? '取消全选' : '全选' }}
     </VButton>
-    <VButton type="danger" v-if="selectedImages.size > 0" @click="deleteSelected">
+    <VButton color="danger" v-if="selectedImages.size > 0" @click="deleteSelected">
       <template #icon>
         <IconDeleteBin class="h-full w-full" />
       </template>
@@ -254,7 +254,7 @@ watch(
     <template #actions>
       <VSpace>
         <VButton @click="() => refetch()">刷新</VButton>
-        <VButton type="secondary" @click="uploadVisible = true">
+        <VButton color="neutral" variant="solid" @click="uploadVisible = true">
           <template #icon>
             <IconUpload class="h-full w-full" />
           </template>
@@ -307,7 +307,7 @@ watch(
   </ImageDetailModal>
 
   <ImageUploadModal
-    :visible="uploadVisible"
+    v-model:visible="uploadVisible"
     :picBedType="picturebedType"
     :picBedId="pictureBedId"
     @close="handleUploadClose"

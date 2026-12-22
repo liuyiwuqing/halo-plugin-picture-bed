@@ -82,12 +82,12 @@ function switchImage(offset: -1 | 1) {
       </template>
       <slot name="actions"></slot>
     </template>
-    <div class="overflow-hidden bg-white">
+    <div class="overflow-hidden bg-surface">
       <div>
-        <div class="border-b border-gray-100 bg-gray-50 px-4 py-4 sm:px-6">
-          <div class="mb-3 text-sm font-medium text-gray-900">预览</div>
+        <div class="border-b border-border bg-surface-subtle px-4 py-4 sm:px-6">
+          <div class="mb-3 text-sm font-medium text-foreground">预览</div>
           <div
-              class="flex min-h-[260px] items-center justify-center overflow-hidden rounded border border-gray-100 bg-white p-3 sm:min-h-[360px]"
+              class="flex min-h-[260px] items-center justify-center overflow-hidden rounded border border-border bg-surface p-3 sm:min-h-[360px]"
           >
             <LazyImage
                 v-if="isImage(currentImage?.mediaType)"
@@ -97,10 +97,10 @@ function switchImage(offset: -1 | 1) {
                 classes="max-h-[56vh] w-auto max-w-full rounded object-contain shadow-sm"
             >
               <template #loading>
-                <span class="text-gray-400"> 加载中... </span>
+                <span class="text-foreground-subtle"> 加载中... </span>
               </template>
               <template #error>
-                <span class="text-red-400"> 加载失败 </span>
+                <span class="text-danger"> 加载失败 </span>
               </template>
             </LazyImage>
             <video
@@ -118,7 +118,7 @@ function switchImage(offset: -1 | 1) {
             >
               当前浏览器不支持该音频播放
             </audio>
-            <span v-else class="text-sm text-gray-500"> 此文件不支持预览 </span>
+            <span v-else class="text-sm text-foreground-muted"> 此文件不支持预览 </span>
           </div>
         </div>
         <VDescription>
@@ -133,7 +133,7 @@ function switchImage(offset: -1 | 1) {
     </div>
     <template #footer>
       <VSpace>
-        <VButton type="default" @click="emit('close')"> 关闭</VButton>
+        <VButton color="neutral" variant="outline" @click="emit('close')"> 关闭</VButton>
         <slot name="footer" />
       </VSpace>
     </template>
