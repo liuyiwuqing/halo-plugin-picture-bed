@@ -6,12 +6,16 @@ plugins {
 
 group 'site.muyin.picturebed'
 
+ext {
+    haloPlatformVersion = '2.28.0'
+}
+
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation platform('run.halo.tools.platform:plugin:2.24.0')
+    implementation platform("run.halo.tools.platform:plugin:$haloPlatformVersion")
     compileOnly 'run.halo.app:api'
 }
 
@@ -30,20 +34,40 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
-tasks.register('processUiResources', Copy) {
+// Halo 2.26+ 的插件前端产物统一放在 resources/main/ui（配合 ui-plugin.json 的 ESM 入口），
+// Halo 2.28 只从 ui 目录加载控制台资源，旧的 console 目录不再生效。
+tasks.register('processUiResources', Sync) {
     from project(':ui').layout.buildDirectory.dir('dist')
-    into layout.buildDirectory.dir('resources/main/console')
+    into layout.buildDirectory.dir('resources/main/ui')
     dependsOn project(':ui').tasks.named('assemble')
     shouldRunAfter tasks.named('processResources')
+    doFirst {
+        delete(layout.buildDirectory.dir('resources/main/console'))
+    }
 }
 
 tasks.named('classes') {
     dependsOn tasks.named('processUiResources')
 }
 
+// 开发模式下 Halo 会把 build/libs 中的 JAR 加入插件 classpath，
+// 残留旧版本会被一起发布，或让 SpringComponentsFinder 先读到旧 JAR 的 plugin-components.idx。
+tasks.register('cleanStalePluginJars', Delete) {
+    group = 'build'
+    description = 'Deletes obsolete versions of this plugin JAR from build/libs'
+    delete fileTree(layout.buildDirectory.dir('libs')) {
+        include "${rootProject.name}-*.jar"
+        exclude { it.file.name == tasks.named('jar', Jar).get().archiveFileName.get() }
+    }
+}
+
+tasks.named('jar', Jar) {
+    dependsOn tasks.named('cleanStalePluginJars')
+}
+
 halo {
     externalUrl = 'https://plugin.orb.local'
-    version = '2.25.0'
+    version = '2.28'
     debug = true
 //    suspend = true
     port = 8686

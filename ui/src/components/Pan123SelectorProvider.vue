@@ -297,7 +297,7 @@ onMounted(() => {
   </VSpace>
 
   <!-- <VSpace>
-    <VButton @click="refetch">
+    <VButton @click="() => refetch()">
       <template #icon>
         <IconRefreshLine class="h-full w-full" />
       </template>
@@ -325,7 +325,7 @@ onMounted(() => {
   >
     <template #actions>
       <VSpace>
-        <VButton @click="refetch">刷新</VButton>
+        <VButton @click="() => refetch()">刷新</VButton>
       </VSpace>
     </template>
   </VEmpty>
