@@ -21,7 +21,7 @@
 
 - 工具复用 `CommonQuery`，通过 `ReadOnlyQueryExchange` 注入 `type`、`pictureBedId`、`albumId`、`imageId`、`keyword`、`page`、`size`；分页默认 1/20。
 - 输出经 `McpViews` 白名单投影，不输出 `pictureBedToken`、`pictureBedClientId`、`pictureBedClientSecret`、`pictureBedStrategyId` 等凭证；无类型的列表项不展示。
-- 失败沿用 `McpToolSupport` 错误映射：400/422 → `INVALID_ARGUMENT`，404 → `NOT_FOUND`，超时 → `TOOL_TIMEOUT`，其他 → `INTERNAL`（不泄漏异常正文）。
+- 失败沿用 `McpToolSupport` 错误映射：400/422 → `INVALID_ARGUMENT`，404 → `NOT_FOUND`，409 → `CONFLICT`，403 → `FORBIDDEN`，超时 → `TOOL_TIMEOUT`，其他 → `INTERNAL`（不泄漏异常正文）。
 - 权限由 MCP Server 统一控制，插件内使用 `Mono.just(true)` 占位。
 
 ## 验证
